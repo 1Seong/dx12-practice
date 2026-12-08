@@ -1,0 +1,26 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "windows",
+      "displayName": "Windows (Visual Studio, x64)",
+      "generator": "Visual Studio 17 2022",
+      "architecture": { "value": "x64", "strategy": "set" },
+      "binaryDir": "${sourceDir}/build",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "ci",
+      "displayName": "CI (경고를 오류로)",
+      "inherits": "windows",
+      "cacheVariables": { "DX12_WARNINGS_AS_ERRORS": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug",      "configurePreset": "windows", "configuration": "Debug" },
+    { "name": "release",    "configurePreset": "windows", "configuration": "Release" },
+    { "name": "ci-debug",   "configurePreset": "ci",      "configuration": "Debug" },
+    { "name": "ci-release", "configurePreset": "ci",      "configuration": "Release" }
+  ]
+}
